@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Você ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, red, yellow);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    display: none;
+    padding: 40px 20px;
+}
+
+.active {
+    display: block;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 18px;
+    background: black;
+    color: yellow;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 30px;
+}
+
+button:hover {
+    background: darkred;
+}
+
+img {
+    max-width: 280px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* CORAÇÕES */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* FOGOS */
+.firework {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: explodir 1.5s ease-out forwards;
+}
+
+@keyframes explodir {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(8);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="reflections.mp3" type="audio/mpeg">
+</audio>
+
+<!-- TELA 1 -->
+<div id="tela1" class="container active">
+    <h1>Oi, meu amor ❤️</h1>
+    <p>Preparei algo especial pra você</p>
+    <button onclick="irTela2()">Continuar</button>
+</div>
+
+<!-- TELA 2 -->
+<div id="tela2" class="container">
+    <h1>💛❤️</h1>
+    <p id="textoDigitando"></p>
+    <button onclick="irTela3()">Continuar</button>
+</div>
+
+<!-- TELA 3 -->
+<div id="tela3" class="container">
+    <h1>Uma foto especial 📸</h1>
+    <img src="foto.jpg" alt="">
+    <p>Você é muito especial pra mim ❤️</p>
+    <button onclick="irTela4()">Continuar</button>
+</div>
+
+<!-- TELA 4 -->
+<div id="tela4" class="container">
+    <h1>🎉 Feliz Aniversário 🎉</h1>
+    <p>
+        Hoje é um dia muito especial,<br>
+        porque é o dia em que você nasceu ❤️<br><br>
+
+        Espero que seu dia seja cheio de alegria,<br>
+        sorrisos e momentos bons.<br><br>
+
+        Obrigado por existir.<br>
+        Feliz aniversário, meu amor 💛❤️
+    </p>
+
+    <!-- 🆕 BOTÃO EXTRA -->
+    <button onclick="finalComFogos()">Continuar</button>
+</div>
+
+<script>
+const texto = `
+Eu te amo muito, muito, muito ❤️
+
+Mesmo eu não ficando 24 horas conversando com você,
+isso não quer dizer que eu não gosto de você.
+Eu gosto de sair para jogar bola,
+assistir meus filmes e séries,
+mas você continua sendo muito importante pra mim.
+
+Pensei em você em cada detalhe:
+nas cores que você gosta — vermelho e amarelo,
+na Luluca,
+em Operação Cupido,
+em A Bela e a Fera
+e na sua série favorita, A Pior das Bruxas.
+
+Tudo isso me lembra você 💛
+`;
+
+let i = 0;
+
+function irTela2() {
+    tela("tela1","tela2");
+    document.getElementById("musica").play();
+    digitarTexto();
+    setInterval(criarCoracao, 600);
+}
+
+function irTela3() {
+    tela("tela2","tela3");
+}
+
+function irTela4() {
+    tela("tela3","tela4");
+}
+
+function tela(a,b){
+    document.getElementById(a).classList.remove("active");
+    document.getElementById(b).classList.add("active");
+}
+
+function digitarTexto() {
+    if (i < texto.length) {
+        document.getElementById("textoDigitando").innerHTML +=
+        texto.charAt(i) === "\n" ? "<br>" : texto.charAt(i);
+        i++;
+        setTimeout(digitarTexto, 40);
+    }
+}
+
+function criarCoracao() {
+    const c = document.createElement("div");
+    c.className = "heart";
+    c.innerHTML = "❤️";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.fontSize = (20 + Math.random() * 20) + "px";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+}
+
+/* FOGOS 🎆 */
+function finalComFogos() {
+    setInterval(() => {
+        const f = document.createElement("div");
+        f.className = "firework";
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.top = Math.random() * 60 + "vh";
+        f.style.background =
+            ["red","yellow","white"][Math.floor(Math.random()*3)];
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1500);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
